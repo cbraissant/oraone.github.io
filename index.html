@@ -360,9 +360,12 @@
             }
             try {
                 const device = await navigator.bluetooth.requestDevice({
-                    filters: [{ namePrefix: 'OraOne_' }],
+                    filters: [{ namePrefix: 'EPFL' }],
                     optionalServices: [SERVICE, BATTERY_SERVICE]
                 });
+
+                showStatus('completed', { value: "Device" });
+
                 device.addEventListener('gattserverdisconnected', () => {
                     characteristic = undefined;
                     batteryCharacteristic = undefined;
@@ -371,10 +374,14 @@
                     setConnected(false, { key: 'disconnected' });
                 });
                 const server = await device.gatt.connect();
+
                 const service = await server.getPrimaryService(SERVICE);
+
                 characteristic = await service.getCharacteristic(CHARACTERISTIC);
+
                 const batteryService = await server.getPrimaryService(BATTERY_SERVICE);
                 batteryCharacteristic = await batteryService.getCharacteristic(BATTERY_CHARACTERISTIC);
+
                 await updateBattery();
                 clearInterval(batteryTimer);
                 batteryTimer = setInterval(updateBattery, BATTERY_UPDATE_MS);

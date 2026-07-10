@@ -358,6 +358,10 @@
                 showStatus('unavailable');
                 return;
             }
+
+            showStatus('completed', { value: "Connect Device" });
+            await new Promise(r => setTimeout(r, 2000));
+
             try {
                 const device = await navigator.bluetooth.requestDevice({
                     filters: [{ namePrefix: 'EPFL' }],

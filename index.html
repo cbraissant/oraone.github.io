@@ -365,6 +365,7 @@
                 });
 
                 showStatus('completed', { value: "Device" });
+                await new Promise(r => setTimeout(r, 2000));
 
                 device.addEventListener('gattserverdisconnected', () => {
                     characteristic = undefined;

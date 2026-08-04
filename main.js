@@ -21,7 +21,7 @@ en: {
 	Memory: 'Memory', Erase: 'Erase', Send: 'Send', disconnected: 'Disconnected',
 	sent: 'Sent: {value}', running: 'Running: {value}', completed: 'Completed: {value}',
 	sequenceFailed: '{value} failed: {error}', sendFailed: 'Send failed: {error}',
-	unavailable: 'Web Bluetooth is unavailable. Use Chrome over HTTPS or localhost.',
+	unavailable: 'Web Bluetooth is unavailable. Use Bluefy or Chrome over HTTPS.',
 	connected: 'Connected to {value}', connectionFailed: 'Connection failed: {error}'
 },
 fr: {
@@ -51,6 +51,10 @@ let device;
 function text(key, values = {}) {
 return Object.entries(values).reduce((message, [name, value]) =>
 	message.replace(`{${name}}`, value), TEXT[language.value][key]);
+}
+
+function errorText(error) {
+	return error?.message || error?.name || String(error);
 }
 
 function showStatus(key, values = {}) {
@@ -93,7 +97,7 @@ async function runSequence(first, second, labelKey) {
 		await characteristic.writeValueWithResponse(Uint8Array.of(second));
 		showStatus('completed', { value: label });
 	} catch (error) {
-		showStatus('sequenceFailed', { value: label, error: error.message });
+		showStatus('sequenceFailed', { value: label, error: errorText(error) });
 	}
 }
 
@@ -115,7 +119,7 @@ for (const [group, items] of Object.entries(COMMANDS)) {
 			try {
 				await send(command, `${text(group)} ${text(label)}`);
 			} catch (error) {
-				showStatus('sendFailed', { error: error.message });
+				showStatus('sendFailed', { error: errorText(error) });
 			}
 		};
 		fieldset.append(button);
@@ -136,7 +140,7 @@ async function onStartButtonClick() {
             
             device = await navigator.bluetooth.requestDevice({
                 // acceptAllDevices : true
-                filters: [{ name: ["EPFL"] }],
+                filters: [{ name: "EPFL" }],
                 optionalServices: [SERVICE, BATTERY_SERVICE]
             });
             
@@ -159,15 +163,21 @@ async function onStartButtonClick() {
 		
 		characteristic = await service.getCharacteristic(CHARACTERISTIC);
 		
-		const batteryService = await server.getPrimaryService(BATTERY_SERVICE);
-		batteryCharacteristic = await batteryService.getCharacteristic(BATTERY_CHARACTERISTIC);
+		try {
+			const batteryService = await server.getPrimaryService(BATTERY_SERVICE);
+			batteryCharacteristic = await batteryService.getCharacteristic(BATTERY_CHARACTERISTIC);
+		} catch {
+			batteryCharacteristic = undefined;
+		}
 		
 		await updateBattery();
 		clearInterval(batteryTimer);
-		batteryTimer = setInterval(updateBattery, BATTERY_UPDATE_MS);
+		if (batteryCharacteristic) {
+			batteryTimer = setInterval(updateBattery, BATTERY_UPDATE_MS);
+		}
 		setConnected(true, { key: 'connected', values: { value: device.name } });
 	} catch (error) {
-		setConnected(false, { key: 'connectionFailed', values: { error: error.message } });
+		setConnected(false, { key: 'connectionFailed', values: { error: errorText(error) } });
 	}
 };
 

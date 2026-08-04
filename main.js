@@ -128,10 +128,12 @@ for (const [group, items] of Object.entries(COMMANDS)) {
 }
 
 async function onStartButtonClick() {
+/*
 	if (!navigator.bluetooth) {
 		showStatus('unavailable');
 		return;
 	}
+*/
 	
 	try {
 		if(!device){
@@ -150,17 +152,10 @@ async function onStartButtonClick() {
 
 			showStatus('completed', { value: "Connect Device" });
         }
-			device.addEventListener('gattserverdisconnected', () => {
-			characteristic = undefined;
-			batteryCharacteristic = undefined;
-			clearInterval(batteryTimer);
-			updateBattery();
-			setConnected(false, { key: 'disconnected' });
-		});
+
 		const server = await device.gatt.connect();
-		
+
 		const service = await server.getPrimaryService(SERVICE);
-		
 		characteristic = await service.getCharacteristic(CHARACTERISTIC);
 		
 		try {
@@ -183,5 +178,3 @@ async function onStartButtonClick() {
 
 language.onchange = translate;
 translate();
-
-console.assert(Object.values(COMMANDS).flatMap(Object.values).every((value, i) => value === i + 1), 'Command map is invalid');

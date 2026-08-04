@@ -2,405 +2,233 @@
 <html lang="en">
 
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>OraOne Control Center</title>
-    <style>
-        * {
-            box-sizing: border-box;
-        }
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>OraOne Control Center</title>
+	<script src="main.js" defer></script>
+	<style>
+		* {
+			box-sizing: border-box;
+		}
 
-        body {
-            max-width: 36rem;
-            margin: 0;
-            padding: 2rem 1rem;
-            font: 1rem -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
-            background: linear-gradient(135deg, #f5f7fa 0%, #f9fafc 100%);
-            color: #1a202c;
-            min-height: 100vh;
-            margin: 0 auto;
-        }
+		body {
+			max-width: 36rem;
+			margin: 0;
+			padding: 2rem 1rem;
+			font: 1rem -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+			background: linear-gradient(135deg, #f5f7fa 0%, #f9fafc 100%);
+			color: #1a202c;
+			min-height: 100vh;
+			margin: 0 auto;
+		}
 
-        select {
-            padding: 0.5rem 0.8rem;
-            border: 1px solid #e2e8f0;
-            border-radius: 6px;
-            font: inherit;
-            background: white;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
+		select {
+			padding: 0.5rem 0.8rem;
+			border: 1px solid #e2e8f0;
+			border-radius: 6px;
+			font: inherit;
+			background: white;
+			cursor: pointer;
+			transition: all 0.2s ease;
+		}
 
-        select:hover {
-            border-color: #cbd5e0;
-        }
+		select:hover {
+			border-color: #cbd5e0;
+		}
 
-        select:focus {
-            outline: none;
-            border-color: #4299e1;
-            box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.1);
-        }
+		select:focus {
+			outline: none;
+			border-color: #4299e1;
+			box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.1);
+		}
 
-        #header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 1rem;
-            margin-bottom: 2rem;
-        }
+		#header {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			gap: 1rem;
+			margin-bottom: 2rem;
+		}
 
-        #header h1 {
-            margin: 0;
-            flex-grow: 1;
-            min-width: 0;
-            font-size: 1.75rem;
-            font-weight: 700;
-            letter-spacing: -0.5px;
-        }
+		#header h1 {
+			margin: 0;
+			flex-grow: 1;
+			min-width: 0;
+			font-size: 1.75rem;
+			font-weight: 700;
+			letter-spacing: -0.5px;
+		}
 
-        #header-controls {
-            display: flex;
-            gap: 0.75rem;
-            flex-shrink: 0;
+		#header-controls {
+			display: flex;
+			gap: 0.75rem;
+			flex-shrink: 0;
 
-        }
+		}
 
-        button {
-            padding: 0.75rem 1.25rem;
-            font: inherit;
-            cursor: pointer;
-            border: none;
-            border-radius: 8px;
-            background: #4299e1;
-            color: white;
-            font-weight: 500;
-            transition: all 0.2s ease;
-            box-shadow: 0 2px 4px rgba(66, 153, 225, 0.2);
-        }
+		button {
+			padding: 0.75rem 1.25rem;
+			font: inherit;
+			cursor: pointer;
+			border: none;
+			border-radius: 8px;
+			background: #4299e1;
+			color: white;
+			font-weight: 500;
+			transition: all 0.2s ease;
+			box-shadow: 0 2px 4px rgba(66, 153, 225, 0.2);
+		}
 
-        button:hover:not(:disabled) {
-            background: #3182ce;
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(66, 153, 225, 0.3);
-        }
+		button:hover:not(:disabled) {
+			background: #3182ce;
+			transform: translateY(-2px);
+			box-shadow: 0 4px 12px rgba(66, 153, 225, 0.3);
+		}
 
-        button:active:not(:disabled) {
-            transform: translateY(0);
-        }
+		button:active:not(:disabled) {
+			transform: translateY(0);
+		}
 
-        button:disabled {
-            opacity: 0.5;
-            cursor: not-allowed;
-        }
+		button:disabled {
+			opacity: 0.5;
+			cursor: not-allowed;
+		}
 
-        #sequences {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.75rem;
-            margin: 1.5rem 0;
-        }
+		#sequences {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 0.75rem;
+			margin: 1.5rem 0;
+		}
 
-        #sequences button {
-            flex: 1;
-            min-width: 200px;
-            background: #48bb78;
-        }
+		#sequences button {
+			flex: 1;
+			min-width: 200px;
+			background: #48bb78;
+		}
 
-        #sequences button:hover:not(:disabled) {
-            background: #38a169;
-        }
+		#sequences button:hover:not(:disabled) {
+			background: #38a169;
+		}
 
-        details {
-            margin-top: 2rem;
-        }
+		details {
+			margin-top: 2rem;
+		}
 
-        summary {
-            cursor: pointer;
-            font-weight: 600;
-            color: #2d3748;
-            padding: 0.75rem;
-            border-radius: 6px;
-            transition: background 0.2s ease;
-            user-select: none;
-        }
+		summary {
+			cursor: pointer;
+			font-weight: 600;
+			color: #2d3748;
+			padding: 0.75rem;
+			border-radius: 6px;
+			transition: background 0.2s ease;
+			user-select: none;
+		}
 
-        summary:hover {
-            background: rgba(0, 0, 0, 0.04);
-        }
+		summary:hover {
+			background: rgba(0, 0, 0, 0.04);
+		}
 
-        summary:focus {
-            outline: none;
-            box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.1);
-            border-radius: 6px;
-        }
+		summary:focus {
+			outline: none;
+			box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.1);
+			border-radius: 6px;
+		}
 
-        #commands {
-            display: grid;
-            gap: 1rem;
-            margin-top: 1.25rem;
-            padding: 0 0 0 0.5rem;
-        }
+		#commands {
+			display: grid;
+			gap: 1rem;
+			margin-top: 1.25rem;
+			padding: 0 0 0 0.5rem;
+		}
 
-        fieldset {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.6rem;
-            border: 1px solid #e2e8f0;
-            border-radius: 8px;
-            padding: 1rem;
-            background: white;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
-            transition: all 0.2s ease;
-        }
+		fieldset {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 0.6rem;
+			border: 1px solid #e2e8f0;
+			border-radius: 8px;
+			padding: 1rem;
+			background: white;
+			box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+			transition: all 0.2s ease;
+		}
 
-        fieldset:hover {
-            border-color: #cbd5e0;
-            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
-        }
+		fieldset:hover {
+			border-color: #cbd5e0;
+			box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+		}
 
-        fieldset legend {
-            font-weight: 600;
-            color: #2d3748;
-            padding: 0 0.5rem;
-            margin: -1rem 0 0.5rem -1rem;
-        }
+		fieldset legend {
+			font-weight: 600;
+			color: #2d3748;
+			padding: 0 0.5rem;
+			margin: -1rem 0 0.5rem -1rem;
+		}
 
-        fieldset button {
-            background: #805ad5;
-            font-size: 0.9rem;
-            padding: 0.6rem 1rem;
-        }
+		fieldset button {
+			background: #805ad5;
+			font-size: 0.9rem;
+			padding: 0.6rem 1rem;
+		}
 
-        fieldset button:hover:not(:disabled) {
-            background: #6b46c1;
-        }
+		fieldset button:hover:not(:disabled) {
+			background: #6b46c1;
+		}
 
-        #status {
-            min-height: 1.5rem;
-            margin: 0;
-            font-size: 0.85rem;
-            color: #a0aec0;
-            font-weight: 500;
-            transition: color 0.2s ease;
-            word-break: break-word;
-        }
+		#status {
+			min-height: 1.5rem;
+			margin: 0;
+			font-size: 0.85rem;
+			color: #a0aec0;
+			font-weight: 500;
+			transition: color 0.2s ease;
+			word-break: break-word;
+		}
 
-        #header-actions {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-        }
+		#header-actions {
+			display: flex;
+			align-items: center;
+			gap: 0.75rem;
+		}
 
-        #battery-level {
-            min-width: 3.5rem;
-            padding: 0.5rem 0.75rem;
-            border: 1px solid #e2e8f0;
-            border-radius: 999px;
-            background: white;
-            color: #2d3748;
-            font-weight: 700;
-            text-align: center;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
-        }
-    </style>
+		#battery-level {
+			min-width: 3.5rem;
+			padding: 0.5rem 0.75rem;
+			border: 1px solid #e2e8f0;
+			border-radius: 999px;
+			background: white;
+			color: #2d3748;
+			font-weight: 700;
+			text-align: center;
+			box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+		}
+	</style>
 </head>
 
 <body>
-    <div id="header">
-        <h1 data-i18n="title">OraOne Control Center</h1>
-        <div id="header-actions">
-            <output id="battery-level">--%</output>
-            <select id="language">
-                <option value="en">EN</option>
-                <option value="fr">FR</option>
-            </select>
-        </div>
-    </div>
-    <div id="header-controls">
-        <button id="connect" data-i18n="connect">Connect</button>
-        <p id="status" role="status"></p>
-    </div>
-    <div id="sequences">
-        <button id="wake-record" data-i18n="wakeRecord" disabled>Wake and record</button>
-        <button id="record-sleep" data-i18n="recordSleep" disabled>End record and sleep</button>
-    </div>
-    <details>
-        <summary data-i18n="commands">Commands</summary>
-        <div id="commands"></div>
-    </details>
-
-
-    <script>
-        const SERVICE = '10a23bb0-4841-46fd-9c7e-c3df5e3ff08b';
-        const CHARACTERISTIC = '10a23bb1-4841-46fd-9c7e-c3df5e3ff08b';
-        const BATTERY_SERVICE = 0x180F;
-        const BATTERY_CHARACTERISTIC = 0x2A19;
-        const BATTERY_UPDATE_MS = 60_000;
-        const COMMAND_DELAY_MS = 3000;
-        const COMMANDS = {
-            Power: { Sleep: 0x01, Wake: 0x02, Reboot: 0x03 },
-            Streaming: { Start: 0x04, Stop: 0x05 },
-            Recording: { Start: 0x06, Stop: 0x07 },
-            Memory: { Erase: 0x08, Send: 0x09 }
-        };
-        const TEXT = {
-            en: {
-                language: 'Language', title: 'OraOne Control Center', connect: 'Connect', commands: 'Commands',
-                wakeRecord: 'Wake and record', recordSleep: 'End record and sleep',
-                Power: 'Power', Sleep: 'Sleep', Wake: 'Wake', Reboot: 'Reboot',
-                Streaming: 'Streaming', Start: 'Start', Stop: 'Stop', Recording: 'Recording',
-                Memory: 'Memory', Erase: 'Erase', Send: 'Send', disconnected: 'Disconnected',
-                sent: 'Sent: {value}', running: 'Running: {value}', completed: 'Completed: {value}',
-                sequenceFailed: '{value} failed: {error}', sendFailed: 'Send failed: {error}',
-                unavailable: 'Web Bluetooth is unavailable. Use Chrome over HTTPS or localhost.',
-                connected: 'Connected to {value}', connectionFailed: 'Connection failed: {error}'
-            },
-            fr: {
-                language: 'Langue', title: 'Centre de contrôle OraOne', connect: 'Connecter', commands: 'Commandes',
-                wakeRecord: 'Réveiller et enregistrer', recordSleep: 'Arrêter et veille',
-                Power: 'Alimentation', Sleep: 'Veille', Wake: 'Réveiller', Reboot: 'Redémarrer',
-                Streaming: 'Diffusion', Start: 'Démarrer', Stop: 'Arrêter', Recording: 'Enregistrement',
-                Memory: 'Mémoire', Erase: 'Effacer', Send: 'Envoyer', disconnected: 'Déconnecté',
-                sent: 'Envoyé : {value}', running: 'En cours : {value}', completed: 'Terminé : {value}',
-                sequenceFailed: 'Échec de « {value} » : {error}', sendFailed: 'Échec de l’envoi : {error}',
-                unavailable: 'Web Bluetooth n’est pas disponible. Utilisez Chrome via HTTPS ou localhost.',
-                connected: 'Connecté à {value}', connectionFailed: 'Échec de la connexion : {error}'
-            }
-        };
-
-        const connectButton = document.querySelector('#connect');
-        const language = document.querySelector('#language');
-        const status = document.querySelector('#status');
-        const commands = document.querySelector('#commands');
-        const batteryLevel = document.querySelector('#battery-level');
-        let characteristic;
-        let batteryCharacteristic;
-        let batteryTimer;
-        let lastStatus = ['disconnected', {}];
-
-        function text(key, values = {}) {
-            return Object.entries(values).reduce((message, [name, value]) =>
-                message.replace(`{${name}}`, value), TEXT[language.value][key]);
-        }
-
-        function showStatus(key, values = {}) {
-            lastStatus = [key, values];
-            status.textContent = text(key, values);
-        }
-
-        function translate() {
-            document.documentElement.lang = language.value;
-            document.querySelectorAll('[data-i18n]').forEach(element =>
-                element.textContent = text(element.dataset.i18n));
-            showStatus(...lastStatus);
-        }
-
-        function setConnected(connected, message) {
-            showStatus(message.key, message.values);
-            document.querySelectorAll('button:not(#connect)').forEach(button => button.disabled = !connected);
-        }
-
-        async function updateBattery() {
-            try {
-                const level = (await batteryCharacteristic.readValue()).getUint8(0);
-                batteryLevel.value = level <= 100 ? level + '%' : '--%';
-            } catch {
-                batteryLevel.value = '--%';
-            }
-        }
-
-        async function send(command, label) {
-            await characteristic.writeValueWithResponse(Uint8Array.of(command));
-            showStatus('sent', { value: label });
-        }
-
-        async function runSequence(first, second, labelKey) {
-            const label = text(labelKey);
-            try {
-                showStatus('running', { value: label });
-                await characteristic.writeValueWithResponse(Uint8Array.of(first));
-                await new Promise(resolve => setTimeout(resolve, COMMAND_DELAY_MS));
-                await characteristic.writeValueWithResponse(Uint8Array.of(second));
-                showStatus('completed', { value: label });
-            } catch (error) {
-                showStatus('sequenceFailed', { value: label, error: error.message });
-            }
-        }
-
-        document.querySelector('#wake-record').onclick = () =>
-            runSequence(COMMANDS.Power.Wake, COMMANDS.Recording.Start, 'wakeRecord');
-        document.querySelector('#record-sleep').onclick = () =>
-            runSequence(COMMANDS.Recording.Stop, COMMANDS.Power.Sleep, 'recordSleep');
-
-        for (const [group, items] of Object.entries(COMMANDS)) {
-            const fieldset = document.createElement('fieldset');
-            const legend = document.createElement('legend');
-            legend.dataset.i18n = group;
-            fieldset.append(legend);
-            for (const [label, command] of Object.entries(items)) {
-                const button = document.createElement('button');
-                button.dataset.i18n = label;
-                button.disabled = true;
-                button.onclick = async () => {
-                    try {
-                        await send(command, `${text(group)} ${text(label)}`);
-                    } catch (error) {
-                        showStatus('sendFailed', { error: error.message });
-                    }
-                };
-                fieldset.append(button);
-            }
-            commands.append(fieldset);
-        }
-
-        connectButton.onclick = async () => {
-            if (!navigator.bluetooth) {
-                showStatus('unavailable');
-                return;
-            }
-
-            showStatus('completed', { value: "Connect Device" });
-            await new Promise(r => setTimeout(r, 2000));
-
-            try {
-                const device = await navigator.bluetooth.requestDevice({
-                    filters: [{ namePrefix: 'EPFL' }],
-                    optionalServices: [SERVICE, BATTERY_SERVICE]
-                });
-
-                showStatus('completed', { value: "Device" });
-                await new Promise(r => setTimeout(r, 2000));
-
-                device.addEventListener('gattserverdisconnected', () => {
-                    characteristic = undefined;
-                    batteryCharacteristic = undefined;
-                    clearInterval(batteryTimer);
-                    updateBattery();
-                    setConnected(false, { key: 'disconnected' });
-                });
-                const server = await device.gatt.connect();
-
-                const service = await server.getPrimaryService(SERVICE);
-
-                characteristic = await service.getCharacteristic(CHARACTERISTIC);
-
-                const batteryService = await server.getPrimaryService(BATTERY_SERVICE);
-                batteryCharacteristic = await batteryService.getCharacteristic(BATTERY_CHARACTERISTIC);
-
-                await updateBattery();
-                clearInterval(batteryTimer);
-                batteryTimer = setInterval(updateBattery, BATTERY_UPDATE_MS);
-                setConnected(true, { key: 'connected', values: { value: device.name } });
-            } catch (error) {
-                setConnected(false, { key: 'connectionFailed', values: { error: error.message } });
-            }
-        };
-
-        language.onchange = translate;
-        translate();
-
-        console.assert(Object.values(COMMANDS).flatMap(Object.values).every((value, i) => value === i + 1), 'Command map is invalid');
-    </script>
+	<div id="header">
+		<h1 data-i18n="title">OraOne Control Center</h1>
+		<div id="header-actions">
+			<output id="battery-level">--%</output>
+			<select id="language">
+				<option value="en">EN</option>
+				<option value="fr">FR</option>
+			</select>
+		</div>
+	</div>
+	<div id="header-controls">
+		<button id="connect" data-i18n="connect">Connect</button>
+		<p id="status" role="status"></p>
+	</div>
+	<div id="sequences">
+		<button id="wake-record" data-i18n="wakeRecord" disabled>Wake and record</button>
+		<button id="record-sleep" data-i18n="recordSleep" disabled>End record and sleep</button>
+	</div>
+	<details>
+		<summary data-i18n="commands">Commands</summary>
+		<div id="commands"></div>
+	</details>
 </body>
 
 </html>
